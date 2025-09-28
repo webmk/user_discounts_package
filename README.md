@@ -31,13 +31,13 @@ A comprehensive Laravel package for managing user-level discounts with determini
 ### Via Composer
 
 ```bash
-composer require yourcompany/user-discounts
+composer require acme/user-discounts
 ```
 
 ### Publish Configuration (Optional)
 
 ```bash
-php artisan vendor:publish --provider="YourCompany\UserDiscounts\UserDiscountsServiceProvider" --tag=config
+php artisan vendor:publish --provider="acme\UserDiscounts\UserDiscountsServiceProvider" --tag=config
 ```
 
 ### Run Migrations
@@ -127,10 +127,10 @@ CREATE TABLE discount_audits (
 ### Basic Usage
 
 ```php
-use YourCompany\UserDiscounts\Facades\Discounts;
+use acme\UserDiscounts\Facades\Discounts;
 
 // Create a discount
-$discount = \YourCompany\UserDiscounts\Models\Discount::create([
+$discount = \acme\UserDiscounts\Models\Discount::create([
     'code' => 'SAVE10',
     'type' => 'percentage',
     'value' => 10,
@@ -184,7 +184,7 @@ Discounts::assign($userId, $fixedDiscount->id);
 ### Using the Service Directly
 
 ```php
-use YourCompany\UserDiscounts\DiscountService;
+use acme\UserDiscounts\DiscountService;
 
 $service = app(DiscountService::class);
 
@@ -237,7 +237,7 @@ The package dispatches the following events:
 
 #### `DiscountAssigned`
 ```php
-use YourCompany\UserDiscounts\Events\DiscountAssigned;
+use acme\UserDiscounts\Events\DiscountAssigned;
 
 Event::listen(DiscountAssigned::class, function (DiscountAssigned $event) {
     // $event->userId
@@ -247,7 +247,7 @@ Event::listen(DiscountAssigned::class, function (DiscountAssigned $event) {
 
 #### `DiscountRevoked`
 ```php
-use YourCompany\UserDiscounts\Events\DiscountRevoked;
+use acme\UserDiscounts\Events\DiscountRevoked;
 
 Event::listen(DiscountRevoked::class, function (DiscountRevoked $event) {
     // $event->userId
@@ -257,7 +257,7 @@ Event::listen(DiscountRevoked::class, function (DiscountRevoked $event) {
 
 #### `DiscountApplied`
 ```php
-use YourCompany\UserDiscounts\Events\DiscountApplied;
+use acme\UserDiscounts\Events\DiscountApplied;
 
 Event::listen(DiscountApplied::class, function (DiscountApplied $event) {
     // $event->userId
@@ -528,17 +528,17 @@ public function test_percentage_cap_and_usage_limit_enforced(): void
 
 ```bash
 # If published to Packagist
-composer require yourcompany/user-discounts
+composer require acme/user-discounts
 
 # If using Git repository
-composer require yourcompany/user-discounts:dev-main
+composer require acme/user-discounts:dev-main
 ```
 
 ### 2. Configure
 
 ```bash
 # Publish config (optional)
-php artisan vendor:publish --provider="YourCompany\UserDiscounts\UserDiscountsServiceProvider" --tag=config
+php artisan vendor:publish --provider="acme\UserDiscounts\UserDiscountsServiceProvider" --tag=config
 ```
 
 ### 3. Run Migrations
@@ -550,7 +550,7 @@ php artisan migrate
 ### 4. Use in Your Code
 
 ```php
-use YourCompany\UserDiscounts\Facades\Discounts;
+use acme\UserDiscounts\Facades\Discounts;
 
 // In your controller
 class OrderController extends Controller
@@ -578,7 +578,7 @@ class OrderController extends Controller
 ```php
 // In EventServiceProvider
 protected $listen = [
-    \YourCompany\UserDiscounts\Events\DiscountApplied::class => [
+    \acme\UserDiscounts\Events\DiscountApplied::class => [
         SendDiscountEmail::class,
     ],
 ];
