@@ -1,0 +1,21 @@
+{
+  "name": "acme/user-discounts",
+  "description": "A Laravel package to manage user discounts.",
+  "type": "library",
+  "autoload": {
+    "psr-4": {
+      "acme\\UserDiscounts\\": "src/"
+    }
+  },
+  "require": {
+    "php": ">=8.0",
+    "illuminate/support": "^10.0|^11.0"
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "acme\\UserDiscounts\\UserDiscountsServiceProvider"
+      ]
+    }
+  }
+}
